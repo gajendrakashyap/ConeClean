@@ -7,16 +7,16 @@
 
 **ConeClean** is a real-time GUI, headless batch CLI, deep learning fan segmentation model, and **3D Slicer** integration for **ultrasound de-identification**, inspired by the [Project-MONAI/wg-ultrasound](https://github.com/Project-MONAI/wg-ultrasound/tree/main/annotation_and_anonymization) working group.
 
-Ultrasound scanners burn Protected Health Information (PHI) — patient names, MRNs, institution logos, dates of birth, and machine telemetry — directly into the pixel matrix. This toolkit isolates the active acoustic sector (**fan / linear box**) and scrubs DICOM PS 3.15 metadata tags in real time (**>60 FPS**).
+Ultrasound scanners burn Protected Health Information (PHI) — patient names, MRNs, institution logos, dates of birth, and machine telemetry — directly into the pixel matrix. This toolkit isolates the active acoustic sector (**fan / linear box**) and scrubs DICOM PS 3.15 metadata tags in real time (**>30 FPS**).
 
 ---
 
 ## ✨ Key Capabilities
 
 - **⚡ Three Real-Time Fan Segmentation Modes:**
-  1. **Auto Adaptive Heuristic (~0.1 ms/frame):** 4-corner background floor estimation, multi-threshold leakage prevention, morphological stroke removal, and convex hull fitting.
+  1. **Auto Adaptive Heuristic :** 4-corner background floor estimation, multi-threshold leakage prevention, morphological stroke removal, and convex hull fitting.
   2. **Deep Learning ONNX (`UltrasoundFanUNet`):** Pre-trained ~1.2M-parameter segmentation network exported to ONNX Runtime, with a fine-tuning script (`scripts/train_fan_segmenter.py`) for custom probes.
-  3. **Manual Landmark Calibration:** Interactive **3-Point Sector** (Apex, Left Arc, Right Arc — matching the `SlicerUltrasound` convention) and **2-Point Linear Box** calibration directly on the raw stream.
+  3. **Manual Landmark Calibration:** Interactive **3-Point Sector** (Apex, Left Arc, Right Arc — matching the `SlicerUltrasound` convention) and **2-Point Linear Box** calibration directly on the live raw stream.
 - **🩺 Standards-Compliant DICOM Decoding & Sanitization:**
   - Automatically decodes `YBR_FULL_422`, `YBR_FULL`, `PALETTE COLOR`, `MONOCHROME1`, `MONOCHROME2`, and `RGB` pixel data (including JPEG/JPEG-LS/RLE compressed cine loops).
   - Scrubs identifying DICOM header tags and sets `PatientIdentityRemoved = YES` and `BurnedInAnnotation = NO` per DICOM PS 3.15.
@@ -69,7 +69,13 @@ git clone https://github.com/gajendrakashyap/ConeClean.git
 cd ConeClean
 python3 -m venv .venv
 source .venv/bin/activate
+# or:
+./venv/Scripts/Activate.ps1 #For Windows
+
 pip install --upgrade pip
+# or:
+python3 -m pip install --upgrade pip #For Windows
+
 pip install -r requirements.txt
 ```
 
