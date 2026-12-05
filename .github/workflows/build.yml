@@ -1,10 +1,13 @@
 name: build
+
 on:
   push:
+    branches: ["main"]
     tags: ["v*"]
   workflow_dispatch:
-  permissions:
-    contents: write
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -16,22 +19,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
+        with:
+          python-version: "3.11"
 
       - name: Linux Qt libs
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0
 
-      - run: pip install -r requirements.txt pyinstaller
-      - run: pyinstaller --noconfirm ConeClean.spec
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build
+        run: pyinstaller --noconfirm ConeClean.spec
 
       - name: Package
         shell: bash
         run: |
           cd dist
-          if [ "$RUNNER_OS" = "Windows" ]; then 7z a ../ConeClean-windows.zip ConeClean
-          elif [ "$RUNNER_OS" = "macOS" ]; then ditto -c -k --keepParent ConeClean.app ../ConeClean-macos.zip
-          else tar czf ../ConeClean-ubuntu.tar.gz ConeClean; fi
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z a ../ConeClean-windows.zip ConeClean
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            ditto -c -k --keepParent ConeClean.app ../ConeClean-macos.zip
+          else
+            tar czf ../ConeClean-ubuntu.tar.gz ConeClean
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -41,4 +52,5 @@ jobs:
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
-        with: { files: "ConeClean-*" }
+        with:
+          files: ConeClean-*
