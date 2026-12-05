@@ -149,7 +149,7 @@ python3 scripts/train_fan_segmenter.py \
 
 This automatically updates `models/ultrasound_fan_segmenter.pth` and exports a new `models/ultrasound_fan_segmenter.onnx` ready for real-time inference.
 
----
+<!-- ---
 
 ## 🧪 Running Tests
 
@@ -182,4 +182,4 @@ If you use **ConeClean** in your research, please consider citing this repositor
   url          = {https://github.com/gajendrakashyap/ConeClean},
   version      = {v1.0.0}
 }
-```
+``` -->
