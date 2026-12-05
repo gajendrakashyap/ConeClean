@@ -1,8 +1,7 @@
 # ConeClean — Real-Time Ultrasound Anonymizer & 3D Slicer Bridge
 
-[![CI](https://github.com/gajendrakashyap/ConeClean/actions/workflows/ci.yml/badge.svg)](https://github.com/gajendrakashyap/ConeClean/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![3D Slicer](https://img.shields.io/badge/3D%20Slicer-OpenIGTLink%20%7C%20Module-green.svg)](https://slicer.org/)
 [![MONAI WG-Ultrasound](https://img.shields.io/badge/Inspired%20by-Project--MONAI%2Fwg--ultrasound-teal.svg)](https://github.com/Project-MONAI/wg-ultrasound/tree/main/annotation_and_anonymization)
 
@@ -53,8 +52,8 @@ Ultrasound scanners burn Protected Health Information (PHI) — patient names, M
 │   └── train_fan_segmenter.py # Training & fine-tuning script with ONNX export
 ├── slicer/
 │   └── SlicerRealtimeAnonymizer.py    # Native 3D Slicer Scripted Loadable Module
+├── test_data_samples/         # Sample DICOM/MP4 clips & generated synthetic PHI demo
 ├── tests/                     # Unit, benchmark, CLI, OpenIGTLink & offscreen GUI tests
-├── pyproject.toml
 ├── requirements.txt
 └── run_gui.sh
 ```
@@ -72,14 +71,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-Or install as an editable package:
-
-```bash
-pip install -e ".[dev]"
-# Optional: include PyTorch/ONNX for model fine-tuning
-pip install -e ".[dl,dev]"
 ```
 
 ### 2. Launch the Real-Time GUI
@@ -157,7 +148,7 @@ This automatically updates `models/ultrasound_fan_segmenter.pth` and exports a n
 ## 🧪 Running Tests
 
 ```bash
-QT_QPA_PLATFORM=offscreen pytest -v -s
+QT_QPA_PLATFORM=offscreen python3 -m pytest -v -s
 ```
 
 ---

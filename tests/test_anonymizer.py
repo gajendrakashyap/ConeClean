@@ -116,8 +116,13 @@ def test_synthetic_video_and_dicom_roundtrip(tmp_path):
 
 
 def test_real_clinical_dicom_deidentification(tmp_path):
-    # Test real DICOM file if present in test_data
-    candidates = ["test_data/IM_0002.dcm", "test_data/IM_0002"]
+    # Test sample DICOM file if present in test_data_samples
+    candidates = [
+        "test_data_samples/IM_0002.dcm",
+        "test_data_samples/IM_0002",
+        "test_data/IM_0002.dcm",
+        "test_data/IM_0002",
+    ]
     dcm_path = None
     for c in candidates:
         if os.path.exists(c):
@@ -125,7 +130,7 @@ def test_real_clinical_dicom_deidentification(tmp_path):
             break
 
     if dcm_path is None:
-        pytest.skip("Clinical DICOM file not found in test_data.")
+        pytest.skip("Sample DICOM file not found in test_data_samples.")
 
     out_path = str(tmp_path / "clinical_anon.dcm")
     engine = RealtimeUltrasoundAnonymizer()

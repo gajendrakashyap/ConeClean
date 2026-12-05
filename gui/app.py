@@ -571,7 +571,7 @@ class RealtimeAnonymizerGUI(QtWidgets.QMainWindow):
         self.start_worker(0)
 
     def load_synthetic_demo(self):
-        demo_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+        demo_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "test_data_samples")
         os.makedirs(demo_dir, exist_ok=True)
         demo_path = os.path.join(demo_dir, "synthetic_ultrasound_clip.mp4")
 

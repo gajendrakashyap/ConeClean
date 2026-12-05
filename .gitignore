@@ -51,3 +51,9 @@ outputs/
 *.mkv
 *.dcm
 *.ima
+
+# Track non-PHI sample media and generated synthetic demo clips in test_data_samples/
+!test_data_samples/
+!test_data_samples/**
+.DS_Store
+**/.DS_Store
